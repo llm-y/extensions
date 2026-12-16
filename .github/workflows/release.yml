@@ -1,0 +1,68 @@
+# Rilis ekstensi: push ke main yang mengubah berkas ekstensi -> uji di Chrome for Testing -> paket (zip, tar.gz, zip Web Store,
+# crx bertanda tangan, updates.xml) -> tag + GitHub Release. Versi dari pesan commit: feat:/#minor minor, #major major, lainnya patch.
+# Tag dibuat paling akhir (gh release create), jadi build yang gagal tidak meninggalkan tag. Commit yang mengubah workflow ini jangan
+# sekaligus mengubah berkas ekstensi: tag dari GITHUB_TOKEN di commit itu ditolak GitHub (pelajaran rilis agent v0.22.0).
+name: release
+on:
+  push:
+    branches: [main]
+    paths: [manifest.json, background.js, page.js, popup.html, popup.js, "icons/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Versi
+        id: v
+        run: |
+          v=$(python3 tools/rilis.py versi)
+          if git rev-parse "v$v" >/dev/null 2>&1; then echo "tag v$v sudah ada"; exit 1; fi
+          echo "versi=$v" >> "$GITHUB_OUTPUT"
+          echo "v$v"
+      - name: Chrome for Testing
+        id: cft
+        run: |
+          out=$(npx -y @puppeteer/browsers@2 install chrome@stable --path "$RUNNER_TEMP/cft" | tail -1)
+          echo "$out"
+          echo "chrome=${out#* }" >> "$GITHUB_OUTPUT"
+      - name: Uji
+        env:
+          LLMY_CHROME: ${{ steps.cft.outputs.chrome }}
+          LLMY_UJI_DIR: ${{ runner.temp }}/uji
+        run: |
+          mkdir -p ../scratch
+          export TMPDIR=$(cd .. && pwd)/scratch
+          timeout 300 python3 -u test/uji.py
+      - name: Paket
+        env:
+          CRX_KEY: ${{ secrets.CRX_KEY }}
+        run: |
+          export TMPDIR="$RUNNER_TEMP"
+          if [ -n "$CRX_KEY" ]; then
+            umask 077; printf '%s\n' "$CRX_KEY" > "$RUNNER_TEMP/kunci.pem"
+            python3 tools/rilis.py paket "${{ steps.v.outputs.versi }}" dist --chrome "${{ steps.cft.outputs.chrome }}" --key "$RUNNER_TEMP/kunci.pem"
+            rm -f "$RUNNER_TEMP/kunci.pem"
+          else
+            echo "::warning::secret CRX_KEY tidak ada: crx dan updates.xml tidak dibuat"
+            python3 tools/rilis.py paket "${{ steps.v.outputs.versi }}" dist
+          fi
+      - name: Rilis
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=v${{ steps.v.outputs.versi }}
+          prev=$(git tag --list 'v*' --sort=-v:refname | head -1)
+          {
+            echo "Pasang: unduh llmy-chrome.zip, ekstrak, chrome://extensions -> Developer mode -> Load unpacked; atau \`llmy chrome install\`."
+            echo "Lihat https://ll.my.id/extensions/"
+            echo
+            git log ${prev:+$prev..}HEAD --format='- %s' -- manifest.json background.js page.js popup.html popup.js icons
+          } > "$RUNNER_TEMP/catatan.md"
+          gh release create "$v" dist/* --title "$v" --notes-file "$RUNNER_TEMP/catatan.md" --target "$GITHUB_SHA"
