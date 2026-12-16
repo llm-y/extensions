@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>llmy untuk Chrome - ekstensi agar llmy bisa memakai browser Anda</title>
+  <meta name="description" content="Ekstensi Chrome llmy: llmy (CLI agent) membuka, membaca, mengisi, dan mengeklik halaman di Chrome Anda, hanya di grup tab llmy. Unduh dan cara pasang.">
+  <link rel="canonical" href="https://ll.my.id/extensions/">
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.41/croot.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.41/ui.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <header class="container nav">
+    <a class="merek" href="/"><img src="icons/32.png" alt="" width="32" height="32"> llmy</a>
+    <ul>
+      <li><a href="#pasang">Pasang</a></li>
+      <li><a href="#keamanan">Keamanan</a></li>
+      <li><a href="privasi.html">Privasi</a></li>
+      <li><a href="https://github.com/llm-y/extensions">GitHub</a></li>
+    </ul>
+  </header>
+
+  <main id="isi" class="container">
+    <section class="pembuka">
+      <h1>llmy untuk Chrome</h1>
+      <p>Ekstensi ini membuat <a href="/">llmy</a> (agent AI di terminal) bisa membuka halaman, membacanya sebagai teks, mengisi formulir, mengeklik, menggulir, dan mengambil tangkapan layar di Chrome Anda sendiri, dengan sesi login Anda. Ekstensinya hanya "tangan": model, izin, dan pemeriksaan tetap di llmy, dan ekstensi tidak menyimpan kunci API.</p>
+      <p><a class="tombol" href="https://github.com/llm-y/extensions/releases/latest/download/llmy-chrome.zip">Unduh llmy-chrome.zip</a></p>
+      <p class="kecil">Versi <span id="versi">terbaru</span>. Untuk Chrome, Chromium, Brave, dan Edge (versi 116 ke atas). Butuh llmy v0.56.0 ke atas. Lisensi GPL-3.0.</p>
+    </section>
+
+    <section id="pasang">
+      <h2>Pasang</h2>
+      <p>Cara termudah: biarkan llmy mengunduh ekstensi dan mendaftarkan dirinya ke browser.</p>
+      <div class="perintah"><pre><code>llmy chrome install</code></pre><button type="button" class="secondary salin">Salin</button></div>
+      <p>Perintah itu menampilkan folder ekstensi. Lalu, sekali saja:</p>
+      <ol>
+        <li>Buka <code>chrome://extensions</code>, nyalakan <strong>Developer mode</strong> (kanan atas).</li>
+        <li>Pilih <strong>Load unpacked</strong>, lalu folder yang ditampilkan <code>llmy chrome install</code> (atau folder hasil ekstrak <code>llmy-chrome.zip</code>).</li>
+        <li>Buka ulang Chrome. Popup ekstensi llmy harus menulis "Tersambung ke llmy". Cek juga dengan <code>llmy chrome status</code>.</li>
+      </ol>
+      <p>Pasang sekali klik dari Chrome Web Store belum tersedia: Chrome hanya memasang ekstensi dari luar Web Store lewat Developer mode atau kebijakan organisasi. Versi baru: jalankan lagi <code>llmy chrome install</code>, lalu tekan tombol muat ulang ekstensi di <code>chrome://extensions</code>.</p>
+      <details>
+        <summary>Berkas lain di setiap rilis</summary>
+        <ul>
+          <li><a href="https://github.com/llm-y/extensions/releases/latest/download/llmy-chrome.crx">llmy-chrome.crx</a>: paket bertanda tangan (ID <code>dnekbgilkmbbefgiahafboigkapfjbcg</code>) untuk pemasangan lewat kebijakan, dengan <a href="https://github.com/llm-y/extensions/releases/latest/download/updates.xml">updates.xml</a> sebagai <code>update_url</code>. Mengekliknya di Chrome biasa ditolak (<code>CRX_REQUIRED_PROOF_MISSING</code>).</li>
+          <li><a href="https://github.com/llm-y/extensions/releases/latest/download/llmy-chrome-webstore.zip">llmy-chrome-webstore.zip</a>: tanpa <code>key</code>, untuk diunggah ke Chrome Web Store.</li>
+          <li><a href="https://github.com/llm-y/extensions/releases/latest/download/SHA256SUMS">SHA256SUMS</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary>Pasang lewat kebijakan (Linux, perlu admin)</summary>
+        <p>Chrome memasang dan memperbarui ekstensi sendiri, tanpa Developer mode. Simpan sebagai <code>/etc/opt/chrome/policies/managed/llmy.json</code> (Chromium: <code>/etc/chromium/policies/managed/</code>), lalu buka ulang Chrome dan jalankan <code>llmy chrome install</code> untuk mendaftarkan host:</p>
+        <div class="perintah"><pre><code>{"ExtensionInstallForcelist": ["dnekbgilkmbbefgiahafboigkapfjbcg;https://github.com/llm-y/extensions/releases/latest/download/updates.xml"]}</code></pre><button type="button" class="secondary salin">Salin</button></div>
+        <p>Di Windows dan macOS kebijakan ini hanya berlaku untuk komputer yang dikelola organisasi.</p>
+      </details>
+    </section>
+
+    <section id="pakai">
+      <h2>Memakai</h2>
+      <p>Minta llmy misalnya "buka ll.my.id, cari bagian instalasi, ringkas langkahnya". Model memakai tool <code>browser</code>; setiap langkah ditanya dulu (pilih "selalu" untuk sesi itu, atau jalankan <code>llmy --allow browser</code>). Halaman yang dibuka llmy masuk grup tab biru bernama <strong>llmy</strong>. Untuk menyerahkan tab yang sudah terbuka, tekan <strong>Serahkan tab ini ke llmy</strong> di popup ekstensi.</p>
+    </section>
+
+    <section id="keamanan">
+      <h2>Keamanan</h2>
+      <ul>
+        <li>Hanya tab di grup "llmy" yang dibaca dan dikendalikan. Tab lain tidak disentuh.</li>
+        <li>Sakelar <strong>Izinkan llmy mengendalikan browser</strong> di popup mematikan semuanya seketika.</li>
+        <li>Isi kolom kata sandi dan nomor kartu tidak pernah dikirim ke llmy, dan llmy tidak bisa mengetik ke kolom kata sandi.</li>
+        <li>Hanya halaman http/https. <code>chrome://</code>, <code>file://</code>, dan toko ekstensi ditolak.</li>
+        <li>Hubungan llmy dan browser hanya di komputer Anda (native messaging dan 127.0.0.1 dengan token). Ke mana isi halaman dikirim ditentukan model yang Anda pilih di llmy: model lokal tidak mengirim apa pun keluar.</li>
+        <li>Halaman bisa memuat instruksi palsu untuk model. llmy menandai isi halaman sebagai data, bukan perintah; tetap baca permintaan izinnya.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="container kecil">
+    <p><a href="/">ll.my.id</a> · <a href="privasi.html">Kebijakan privasi</a> · <a href="https://github.com/llm-y/extensions/blob/main/PROTOKOL.md">Protokol</a></p>
+  </footer>
+</body>
+</html>

@@ -19,12 +19,26 @@ Popup ekstensi:
 - tombol **Serahkan tab ini ke llmy** (memasukkan tab yang sedang dibuka ke grup "llmy").
 
 ## Pasang
-1. Buka `chrome://extensions`, nyalakan **Developer mode**.
-2. **Load unpacked**, pilih folder ini (`extensions/`). ID-nya harus `dnekbgilkmbbefgiahafboigkapfjbcg`.
-3. Di terminal: `llmy chrome install` (llmy v0.56.0 ke atas). Perintah ini menulis manifest host `id.ll.llmy` untuk browser
-   yang terpasang (Linux/macOS: berkas di tabel di bawah; Windows: registry). Host-nya binary llmy itu sendiri. Buka ulang Chrome.
-   `llmy chrome status` memeriksa sambungan, `llmy chrome remove` membatalkan.
-4. Buka popup ekstensi: statusnya harus "Tersambung ke llmy".
+Halaman pasang: https://ll.my.id/extensions/
+
+1. Di terminal: `llmy chrome install` (llmy v0.57.0 ke atas). Perintah ini mendaftarkan llmy sebagai host native messaging
+   `id.ll.llmy` (Linux/macOS: berkas di tabel di bawah; Windows: registry) dan mengunduh rilis terbaru ekstensi
+   (`llmy-chrome.tar.gz`, checksum `SHA256SUMS` dan ID dari `key` diperiksa) ke `<state llmy>/chrome/llmy-chrome`, lalu menampilkan
+   folder itu. `--no-download` hanya mendaftarkan host. llmy v0.56.0 hanya mendaftarkan host: unduh `llmy-chrome.zip` sendiri.
+2. Buka `chrome://extensions`, nyalakan **Developer mode**, **Load unpacked**, pilih folder tadi. ID-nya harus
+   `dnekbgilkmbbefgiahafboigkapfjbcg`. Buka ulang Chrome.
+3. Popup ekstensi harus menulis "Tersambung ke llmy"; `llmy chrome status` memeriksa dari terminal.
+
+Versi baru: jalankan lagi `llmy chrome install`, lalu muat ulang ekstensi di `chrome://extensions`. Pasang sekali klik hanya bisa
+lewat Chrome Web Store (bahan listing: [STORE.md](STORE.md)); Chrome menolak `.crx` dari luar store (`CRX_REQUIRED_PROOF_MISSING`)
+kecuali lewat kebijakan organisasi (lihat halaman pasang).
+
+## Rilis
+`.github/workflows/release.yml`: push ke `main` yang mengubah berkas ekstensi (atau jalankan manual) -> uji `test/uji.py` di Chrome for
+Testing -> `tools/rilis.py paket` -> tag + GitHub Release berisi `llmy-chrome.zip`, `llmy-chrome.tar.gz`,
+`llmy-chrome-webstore.zip` (tanpa `key`), `llmy-chrome.crx` + `updates.xml` (bila secret `CRX_KEY` = kunci privat ekstensi ada),
+`SHA256SUMS`. Versi dari pesan commit: `feat:`/`#minor` minor, `#major` major, lainnya patch. Commit yang mengubah workflow jangan
+sekaligus mengubah berkas ekstensi. Halaman `index.html`/`privasi.html` tayang lewat GitHub Pages (`.nojekyll`).
 
 Letak manifest host (`id.ll.llmy.json`) per pengguna:
 

@@ -1,0 +1,12 @@
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 1rem; }
+.nav ul { display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.merek { display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; text-decoration: none; }
+.pembuka { padding-block: 2rem 1rem; }
+.tombol { display: inline-block; padding: .7rem 1.2rem; border-radius: .5rem; background: #5b4a7a; color: #fff; font-weight: 600; text-decoration: none; }
+.tombol:hover, .tombol:focus-visible { background: #46385f; color: #fff; }
+.kecil { font-size: .9rem; color: #5f6470; }
+.perintah { display: flex; gap: .5rem; align-items: stretch; margin-block: .75rem; }
+.perintah pre { flex: 1; margin: 0; overflow-x: auto; }
+section { margin-block: 2rem; }
+details { margin-block: 1rem; }
+footer { padding-block: 2rem; border-top: 1px solid #e3e5ea; }
