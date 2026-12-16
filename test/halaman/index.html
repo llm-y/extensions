@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Halaman Uji</title></head>
+<body>
+<h1>Halaman uji llmy</h1>
+<p>Paragraf pembuka untuk diuji.</p>
+<p>Kalimat tentang kucing oranye di sini.</p>
+
+<h2>Pencarian</h2>
+<form id="cari" action="hasil.html" method="get">
+  <label for="q">Cari</label> <input id="q" name="q" placeholder="kata kunci">
+  <button type="submit">Kirim</button>
+</form>
+
+<h2>Pendaftaran</h2>
+<form id="daftar">
+  <label>Nama <input id="nama" name="nama"></label>
+  <p id="gema">gema kosong</p>
+  <label for="sandi">Kata sandi</label> <input id="sandi" type="password" value="rahasia-123">
+  <label for="bahasa">Bahasa</label>
+  <select id="bahasa"><option value="id">Indonesia</option><option value="en">English</option></select>
+  <label><input type="checkbox" id="ingat"> Ingat saya</label>
+  <input id="kartu" autocomplete="cc-number" value="4111111111111111" aria-label="Nomor kartu">
+  <button type="submit">Daftar</button>
+</form>
+<p id="status-daftar">belum terkirim</p>
+
+<h2>Tombol</h2>
+<button id="ubah">Ubah teks</button>
+<p id="sasaran">Teks awal</p>
+<button id="tunda">Tunda</button>
+<button aria-label="Tutup dialog">×</button>
+<span id="lbl">Simpan draf</span> <div role="button" tabindex="0" aria-labelledby="lbl">[ikon]</div>
+<a href="kedua.html">Ke halaman kedua</a>
+
+<p style="display:none">TERSEMBUNYI-DISPLAY</p>
+<p style="visibility:hidden">TERSEMBUNYI-VISIBILITY</p>
+<div aria-hidden="true">TERSEMBUNYI-ARIA</div>
+<details><summary>Rincian</summary><p>TERSEMBUNYI-DETAILS</p></details>
+<button style="display:inline-block;width:0;height:0;padding:0;border:0;overflow:hidden">TOMBOL-NOL</button>
+
+<h2>Bingkai</h2>
+<iframe id="bingkai" width="300" height="80"></iframe>
+
+<div style="height:3000px"></div>
+<p id="bawah">Bagian bawah halaman</p>
+<a href="#bawah">Tautan bawah</a>
+<script src="uji.js"></script>
+</body>
+</html>

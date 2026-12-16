@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "llmy",
+  "version": "0.1.0",
+  "description": "Tangan llmy di browser: llmy membaca dan mengendalikan tab di grup \"llmy\" lewat native messaging.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv8NyL0lWWCsJih7BWXG3xYLRb/31UsivojadTZrhjxj5UF4FZqbtl3sMm4y4oBOwxW562WgYDHe3u7tXE3bUR90WQoj+sN3BdZ9GuWaOM9aXlGy8QPakuYXSRS/dX8+3/uG34ilIVeLKJa25nmUqtzAe3c4ay6wcH9XftsZ8qNNrTPtUGo4PJ5QzVMgSg5fM6LGAeCn5If2blZE+RSzg9/yfIZ7aWuQxmSNMPHCQOb2IzHnV2/5zCWckmcbQSXir75MYM1UvqD9nMdBYPJrqUzfPPsXyIDLHie7pSoPJm7p0RzaP99mn4xzleECVaBeRU/pqUCirTDln7vsMnNcDwQIDAQAB",
+  "permissions": ["nativeMessaging", "tabs", "tabGroups", "scripting", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_title": "llmy",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png" }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "minimum_chrome_version": "116"
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>llmy</title>
+<style>
+  body { font: 13px/1.4 system-ui, sans-serif; margin: 0; padding: 12px; width: 280px; color: #202124; background: #fff; }
+  h1 { font-size: 15px; margin: 0 0 8px; }
+  .baris { display: flex; align-items: center; gap: 8px; margin: 10px 0; }
+  #lampu { width: 10px; height: 10px; border-radius: 50%; background: #9aa0a6; flex: none; }
+  #lampu.ok { background: #1e8e3e; }
+  #lampu.putus { background: #d93025; }
+  #saran { color: #5f6368; margin: 4px 0 0; }
+  #saran code { background: #f1f3f4; padding: 1px 4px; border-radius: 3px; }
+  button { font: inherit; padding: 6px 10px; cursor: pointer; }
+  #serahkan { width: 100%; }
+  #pesan { min-height: 1.4em; color: #5f6368; margin: 6px 0 0; }
+  [hidden] { display: none !important; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e8eaed; background: #202124; }
+    #saran, #pesan { color: #9aa0a6; }
+    #saran code { background: #3c4043; }
+  }
+</style>
+</head>
+<body>
+  <h1>llmy</h1>
+  <div class="baris"><span id="lampu"></span><span id="status">Memeriksa…</span></div>
+  <div id="saran" hidden>
+    Pasang host llmy di terminal: <code>llmy chrome install</code>, lalu tekan Sambung ulang.
+    <div id="galat"></div>
+    <p><button id="sambung">Sambung ulang</button></p>
+  </div>
+  <label class="baris"><input type="checkbox" id="sakelar" disabled> Izinkan llmy mengendalikan browser</label>
+  <button id="serahkan">Serahkan tab ini ke llmy</button>
+  <p id="pesan"></p>
+  <script src="popup.js"></script>
+</body>
+</html>
