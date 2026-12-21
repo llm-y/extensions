@@ -28,8 +28,8 @@ FOLDER = os.path.dirname(os.path.abspath(__file__))
 EKSTENSI = os.path.dirname(FOLDER)
 AKAR = os.path.dirname(EKSTENSI)
 KERJA = os.environ.get("LLMY_UJI_DIR") or os.path.join(AKAR, "scratch", "ext", "uji")
-CHROME = os.environ.get("LLMY_CHROME") or \
-    "/home/adb/.cache/puppeteer/chrome/linux-150.0.7871.24/chrome-linux64/chrome"
+CHROME = os.environ.get("LLMY_CHROME") or os.path.expanduser(
+    "~/.cache/puppeteer/chrome/linux-150.0.7871.24/chrome-linux64/chrome")
 HOST = os.path.join(FOLDER, "host_tiruan.py")
 
 HASIL = []
