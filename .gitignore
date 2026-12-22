@@ -10,3 +10,8 @@ output
 
 # Python
 __pycache__/
+
+# Kunci tanda tangan ekstensi: jangan pernah di-commit (salinan di secret CRX_KEY)
+*.pem
+*.key
+*.crx
