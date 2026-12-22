@@ -84,7 +84,8 @@ pengguna: membuka tab di luar grup, membuka popup, menekan sakelar, menyerahkan 
 
 `--no-sandbox` dibutuhkan di Ubuntu 23.10+ yang membatasi user namespace lewat AppArmor ("No usable sandbox").
 
-Ikon dibuat ulang dengan `python3 tools/ikon.py` (hanya `zlib` dan `struct`).
+Ikon dibuat ulang dengan `python3 tools/ikon.py` (Pillow) dari topeng lambang LLM-Y `tools/lambang.png`; ikon 128 mengikuti panduan
+Chrome Web Store (lingkaran 112 px di kanvas 128, sisanya transparan).
 
 Uji yang sama dengan host llmy sungguhan (TCP loopback + token, `llmy chrome install`, tool `browser` lewat `llmy -p` dengan
 model tiruan): `scripts/uji-chrome.py` di repo induk llmy.
