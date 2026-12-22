@@ -4,6 +4,18 @@ Unggah `llmy-chrome-webstore.zip` dari GitHub Release (tanpa `key`; ID di store 
 tahu ID itu: setelah terbit, tambahkan ID store ke `allowed_origins` di `agent/src/chrome.rs`). Pendaftaran akun developer (biaya
 sekali) dan pengunggahan pertama dilakukan pemilik akun.
 
+## Gambar (folder `store/`)
+| Kolom di dashboard | Berkas | Ukuran |
+|---|---|---|
+| Store icon | `icons/128.png` (juga di dalam zip) | 128×128, lingkaran 112 px, sisanya transparan |
+| Screenshots | `store/screenshot-1.png` (llmy di terminal mengisi formulir di Chrome), `store/screenshot-2.png` (popup ekstensi) | 1280×800 |
+| Small promo tile | `store/promo-kecil-440x280.png` | 440×280 |
+| Marquee promo tile (opsional) | `store/promo-marquee-1400x560.png` | 1400×560 |
+
+Screenshot diambil dari llmy rilis dan ekstensi rilis sungguhan (Chrome for Testing di Xvfb, model tiruan, halaman fiktif
+`acara.example.com`); bilah "Chrome for Testing" yang tidak ada di Chrome biasa dibuang. Buat ulang dengan
+`scripts/gambar-store/` di repo dev (lihat docstring `rekam.py`).
+
 ## Listing (English)
 - **Name:** llmy
 - **Summary (≤ 132):** Lets the llmy terminal agent open, read, fill in, and click pages in your own Chrome, only in its "llmy" tab group.
