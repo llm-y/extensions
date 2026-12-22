@@ -16,6 +16,33 @@ Screenshot diambil dari llmy rilis dan ekstensi rilis sungguhan (Chrome for Test
 `acara.example.com`); bilah "Chrome for Testing" yang tidak ada di Chrome biasa dibuang. Buat ulang dengan
 `scripts/gambar-store/` di repo dev (lihat docstring `rekam.py`).
 
+## Listing (Bahasa Indonesia, bahasa bawaan item)
+- **Ringkasan (≤ 132):** Biarkan agen terminal llmy membuka, membaca, mengisi, dan mengklik halaman di Chrome Anda, hanya di grup tab "llmy".
+- **Kategori:** Developer Tools
+- **Deskripsi:**
+  llmy adalah agen AI sumber terbuka untuk terminal (https://ll.my.id). Ekstensi ini menjadi tangannya di browser: saat Anda
+  meminta llmy mencari sesuatu atau mengisi formulir, llmy membuka halaman di grup tab bernama "llmy", membacanya sebagai teks
+  dengan elemen bernomor, lalu mengetik, mengklik, menggulir, menunggu, dan mengambil screenshot. Model, izin, dan pemeriksaan
+  tetap berada di llmy di komputer Anda; setiap langkah disetujui di llmy, kecuali Anda mengizinkannya untuk satu sesi.
+  - Hanya bekerja di tab grup "llmy"; tab Anda yang lain tidak pernah dibaca.
+  - Satu sakelar di popup mematikannya.
+  - Kolom kata sandi dan kartu pembayaran tidak pernah dikirim; llmy tidak bisa mengetik ke kolom kata sandi.
+  - Hanya halaman http(s); chrome://, file://, dan toko ekstensi ditolak.
+  - Butuh llmy v0.56.0 atau lebih baru: jalankan `llmy chrome install` sekali.
+
+## Tujuan tunggal (ID)
+Memungkinkan agen llmy di komputer pengguna membaca dan mengendalikan halaman web di grup tab khusus, atas permintaan pengguna.
+
+## Justifikasi izin (ID)
+- `nativeMessaging`: satu-satunya jalur ke program llmy di komputer pengguna, yang mengirim permintaan tool.
+- `tabs`: membuka, berpindah halaman, mendaftar, dan menutup tab tempat llmy bekerja; membaca URL dan judulnya.
+- `tabGroups`: menyatukan tab llmy dalam satu grup "llmy" dan menolak tab di luar grup itu.
+- `scripting`: menyisipkan skrip halaman yang membuat cuplikan teks dan menjalankan klik/ketik/gulir di tab llmy.
+- `storage`: mengingat posisi sakelar nyala/mati.
+- Izin host `<all_urls>`: pengguna bisa meminta llmy bekerja di situs mana pun; skrip hanya disisipkan ke tab grup "llmy",
+  atas permintaan llmy.
+- Kode jarak jauh: tidak ada. Semua kode ada di dalam paket; tanpa eval.
+
 ## Listing (English)
 - **Name:** llmy
 - **Summary (≤ 132):** Lets the llmy terminal agent open, read, fill in, and click pages in your own Chrome, only in its "llmy" tab group.
